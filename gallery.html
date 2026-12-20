@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product Shot · Gallery</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#212421;font:15px Arial,sans-serif;--panel:white;--rule:#dbdbd3;--sub:#62675f}
+body.dark{background:#161918;color:white;--panel:#262a28;--rule:#414440;--sub:#b8bdb8}
+main{max-width:1260px;margin:auto;padding:38px 4% 50px}
+header,nav,section,footer{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header{padding-bottom:22px;border-bottom:1px solid var(--rule)}
+strong{font-size:21px;letter-spacing:-1px;margin-right:auto;display:flex;align-items:center;gap:9px}
+i{display:inline-block;background:#ff5a30;width:26px;height:26px;border-radius:50% 50% 50% 4px;transform:rotate(-25deg)}
+button,label{border:1px solid var(--rule);border-radius:30px;color:inherit;background:none;padding:10px 16px;font:600 13px Arial;cursor:pointer}
+button:hover,label:hover{border-color:currentColor}
+[aria-pressed=true]{background:#232823;color:white}.dark [aria-pressed=true]{background:white;color:#181818}
+#save{background:#ff582b;color:#191b14;border-color:transparent}
+section{justify-content:space-between;margin:34px 0 22px}
+h1{font-size:clamp(32px,4.6vw,62px);letter-spacing:-.055em;margin:0;line-height:1.1}
+sup{font-size:15px;letter-spacing:0;vertical-align:top;display:inline-block;margin:5px;color:var(--sub)}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+article{background:var(--panel);border-radius:18px;padding:16px 20px 20px;position:relative;overflow:hidden}
+small,footer{color:var(--sub);font-size:12px}
+article small:first-child{position:absolute;top:18px;left:20px;font:12px monospace}
+img{display:block;width:100%;height:clamp(160px,19vw,248px);object-fit:contain;padding:8px 0 12px}
+b{display:block;font-size:18px;letter-spacing:-.5px;margin:5px 0;overflow-wrap:anywhere}
+footer{justify-content:space-between;margin-top:20px}button:disabled{opacity:.6}
+@media(max-width:760px){main{padding:20px 12px}strong{width:100%;margin-bottom:10px}button,label{font-size:12px;padding:9px}section{margin:20px 0 15px;gap:16px}#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}article{padding:10px}article small:first-child{position:static}b{font-size:15px}nav{gap:5px}}
+</style>
+<body>
+<main>
+<header><strong><i></i>Product Shot</strong><button id="theme">Dark mode</button><button id="add">+ Images</button><input id="files" type="file" hidden multiple accept="image/png,image/jpeg,image/webp"><button id="html">Save HTML</button><button id="save">Export PNG ↓</button></header>
+<section><h1>Collection <sup></sup></h1><nav></nav></section>
+<div id="grid"></div>
+<footer><span id="info"></span><span>PRODUCT SHOT &nbsp; / &nbsp; 01</span></footer>
+</main>
+<script type="application/json" id="items">[]</script>
+<script>
+const $=s=>document.querySelector(s)
+const data=JSON.parse($('#items').textContent)
+const demo=[
+ ['Citrus Soda','Drinks','330 mL','#ff6826','ZEST'],
+ ['Daily Cleanser','Care','150 mL','#acbc89','moss'],
+ ['Studio Lamp','Home','Saffron','#ffb523',''],
+ ['Mineral Water','Drinks','330 mL','#689fda','TIDE'],
+ ['Hand Wash','Care','250 mL','#db94a1','dawn'],
+ ['Reading Lamp','Home','Cobalt','#4758d8','']
+].map(([name,category,spec,c,label],i)=>{
+const shapes=[
+ '<rect x="75" y="15" width="110" height="12" rx="5" fill="#bbb"/><path d="M80 25H180Q181 35 192 48V256L180 279H80L68 256V48Z" fill="'+c+'"/><rect x="77" y="276" width="106" height="8" rx="4" fill="#aaa"/><circle cx="130" cy="182" r="46" fill="#fff6df"/><path d="M89 179Q109 147 132 180T172 179Q130 255 89 179" fill="'+c+'"/>',
+ '<path fill="#282725" d="M120 65V29H91V19H182L195 30H139V65Z"/><rect x="100" y="42" width="60" height="34" rx="6" fill="#363432"/><rect x="58" y="70" width="144" height="213" rx="34" fill="'+c+'"/><rect x="69" y="118" width="122" height="118" rx="3" fill="#fff9e8"/>',
+ '<rect x="122" y="115" width="16" height="155" fill="'+c+'"/><path d="M26 137A104 104 0 0 1 234 137Z" fill="'+c+'"/><ellipse cx="130" cy="137" rx="104" ry="12" fill="#302522"/><ellipse cx="130" cy="137" rx="58" ry="9" fill="#fff1c4"/><path d="M44 273Q49 252 130 252T216 273V282H44Z" fill="'+c+'"/>'
+]
+const svg='<svg xmlns="http://www.w3.org/2000/svg" width="520" height="600" viewBox="0 0 260 300"><defs><linearGradient id="g"><stop stop-opacity=".75"/><stop offset=".37" stop-color="white" stop-opacity=".3"/><stop offset=".58" stop-color="white" stop-opacity="0"/><stop offset=".82" stop-opacity=".24"/><stop offset="1" stop-opacity=".8"/></linearGradient><clipPath id="mask">'+shapes[i%3]+'</clipPath></defs>'+shapes[i%3]+'<rect width="260" height="300" fill="url(#g)" clip-path="url(#mask)"/><g text-anchor="middle" font-family="Arial" fill="'+(i%3?'#292921':'white')+'"><text x="130" y="'+(i%3?171:111)+'" font-size="38" font-weight="bold" letter-spacing="-2">'+label+'</text><text x="130" y="'+(i%3?207:251)+'" font-size="10" letter-spacing="2">'+(label?spec:'')+'</text></g></svg>'
+return {name,category,spec,src:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
+})
+let selected=null
+function render(){
+ const list=data.length?data:demo
+ const nav=$('nav'),grid=$('#grid')
+ nav.replaceChildren();grid.replaceChildren()
+ for(const cat of [null,...new Set(list.map(x=>x.category))]){
+  const btn=document.createElement('button')
+  btn.textContent=cat??'All'
+  btn.setAttribute('aria-pressed',cat===selected)
+  btn.onclick=()=>{selected=cat;render()}
+  nav.append(btn)
+ }
+ list.forEach(({name,category,spec,src},i)=>{
+  if(selected!==null&&selected!==category)return
+  const card=document.createElement('article')
+  card.innerHTML='<small></small><img><b></b><small></small>'
+  card.firstChild.textContent=String(i+1).padStart(2,'0')
+  const img=card.querySelector('img')
+  img.alt=name;img.src=src
+  card.querySelector('b').textContent=name
+  card.lastChild.textContent=[category,spec].filter(Boolean).join('  ·  ')
+  grid.append(card)
+ })
+ $('sup').textContent=grid.children.length
+ $('#info').textContent=data.length?'Local collection · Save HTML to keep your changes':'Sample illustrations · Add images to start your collection'
+}
+$('#theme').onclick=()=>$('#theme').textContent=document.body.classList.toggle('dark')?'Light mode':'Dark mode'
+$('#add').onclick=()=>$('#files').click()
+$('#files').onchange=async e=>{
+ const files=[...e.target.files].filter(x=>['image/png','image/jpeg','image/webp'].includes(x.type))
+ if(!files.length)return
+ const category=prompt('Category for this batch','Products')?.trim()
+ if(!category)return
+ try{
+ const batch=await Promise.all(files.map(async f=>{
+  const src=await new Promise((ok,fail)=>{const reader=new FileReader();reader.onload=()=>ok(reader.result);reader.onerror=fail;reader.readAsDataURL(f)})
+  const img=new Image();img.src=src;await img.decode()
+  return {name:f.name.replace(/\.[^.]+$/,''),category,spec:'',src}
+ }))
+ data.push(...batch);selected=null;render()
+ }catch{alert('Unable to read this batch. Check the image files.')}
+ finally{e.target.value=''}
+}
+function download(blob,name){
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+$('#html').onclick=()=>{
+ const copy=document.documentElement.cloneNode(true)
+ copy.querySelector('#items').textContent=JSON.stringify(data).replace(/</g,'\\u003c')
+ for(const selector of ['#grid','nav'])copy.querySelector(selector).replaceChildren()
+ copy.querySelector('#save').disabled=false
+ download(new Blob(['<!doctype html>',copy.outerHTML],{type:'text/html;charset=utf-8'}),'collection.html')
+}
+$('#save').onclick=async()=>{
+ const button=$('#save')
+ try{
+ const width=document.documentElement.clientWidth,height=document.documentElement.scrollHeight
+ const scale=Math.min(2,16000/height,Math.sqrt(32000000/(width*height)))
+ if(scale<0.6)throw Error('Large collection. Select a smaller category.')
+ const copy=document.body.cloneNode(true)
+ copy.querySelectorAll('script,input').forEach(x=>x.remove())
+ const style=document.querySelector('style').cloneNode(true)
+ style.textContent+='body{margin:0;width:'+width+'px}'
+ copy.prepend(style)
+ const xml=new XMLSerializer().serializeToString(copy)
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'"><foreignObject width="100%" height="100%">'+xml+'</foreignObject></svg>'
+ button.disabled=true
+ const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
+ await img.decode()
+ const canvas=document.createElement('canvas')
+ canvas.width=Math.ceil(width*scale);canvas.height=Math.ceil(height*scale)
+ const ctx=canvas.getContext('2d')
+ ctx.scale(scale,scale);ctx.fillStyle=getComputedStyle(document.body).backgroundColor;ctx.fillRect(0,0,width,height)
+ ctx.drawImage(img,0,0)
+ const blob=await new Promise(ok=>canvas.toBlob(ok))
+ if(!blob)throw Error('PNG unavailable')
+ download(blob,'product-shot-'+(selected??'all').replace(/[^\p{L}\p{N} _-]/gu,'_')+'.png')
+ }catch(e){alert(e.message+' Try desktop Chrome or a smaller batch.')}
+ finally{button.disabled=false}
+}
+render()
+</script></body></html>
