@@ -4,11 +4,15 @@
 
 [English](README.md) · [下载离线图库](https://github.com/zxh050527/product-shot-skill/raw/refs/heads/main/gallery.html) · [技能说明](SKILL.md) · [MIT 许可证](LICENSE)
 
-![饮料、个护和家居三类原创插画的图库预览](preview.png)
+![500 mL 冰红茶手机实拍与 AI 重绘透明商品图对比](iced-tea-comparison.png)
+
+右侧棋盘格表示透明背景。AI 重绘可能改变包装小字，上架前请对照实物核对。
 
 ## 先试图库
 
 下载 [gallery.html](gallery.html)，用桌面 Chrome 打开。无需安装软件包或登录 AI 账号。
+
+![饮料、个护和家居三类原创插画的图库预览](preview.png)
 
 1. 点击 **+ Images**，选择同类图片并填写分类。第一批图片会替换示例，继续添加可创建更多分类。支持 PNG、JPEG 和 WebP。
 2. 点击 **Dark mode** 切换背景，检查透明边缘。选中分类后点击 **Export PNG**，即可导出包含屏幕下方内容的完整长图。

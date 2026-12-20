@@ -4,9 +4,13 @@
 
 [简体中文](README.zh-CN.md) · [Download the gallery](https://github.com/zxh050527/product-shot-skill/raw/refs/heads/main/gallery.html) · [Read the skill](SKILL.md) · [MIT](LICENSE)
 
-![Product Shot gallery showing six illustrated products grouped into drinks, care and home](preview.png)
+![A 500 mL iced tea bottle in the original phone photo and as an AI-redrawn transparent packshot](iced-tea-comparison.png)
+
+The checkerboard shows transparency. Check fine print against the original before publishing an AI redraw.
 
 ## Try it without an AI account
+
+![Product Shot gallery showing six illustrated products grouped into drinks, care and home](preview.png)
 
 1. Save [gallery.html](gallery.html) using GitHub’s **Download raw file** button. Open it in desktop Chrome.
 2. Click **+ Images** and give the batch a category. The first batch replaces the six sample illustrations. Add another batch for a second category.
